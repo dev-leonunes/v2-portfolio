@@ -18,15 +18,39 @@ export interface Project {
 }
 
 export const HOME_SECONDARY_PROJECT_IDS = [
+  "foco-em-noticias",
   "backscan",
   "gestao-estoque-app",
   "fibras-maravigirl",
   "vem-ver-noticias",
   "the-legend-of-zelda",
-  "sistema-dindin",
 ] as const;
 
 export const PROJECTS: Project[] = [
+  {
+    id: "bianca-sobral",
+    title: "Bianca Sobral — Engenheira do Agro",
+    description:
+      "Página de links e página de vendas para Bianca Sobral, reunindo seus canais e apresentando o Plano Preventivo do Maracujazeiro, com acesso à compra pela Hotmart.",
+    images: [
+      {
+        src: "/bianca-sobral-plano.webp",
+        alt: "Página de vendas do Plano Preventivo do Maracujazeiro de Bianca Sobral",
+      },
+      {
+        src: "/bianca-sobral-bio.webp",
+        alt: "Página de links de Bianca Sobral em tela desktop",
+      },
+      {
+        src: "/bianca-sobral-bio-mobile.webp",
+        alt: "Página de links de Bianca Sobral em tela mobile",
+      },
+    ],
+    technologies: ["React", "TypeScript", "Tailwind CSS", "Vite", "SEO"],
+    type: "freelance",
+    featured: true,
+    liveUrl: "https://www.engenheiradoagro.com.br/bio",
+  },
   {
     id: "vs-contabilidade",
     title: "VS Contabilidade",
@@ -87,7 +111,7 @@ export const PROJECTS: Project[] = [
     ],
     technologies: ["WordPress", "Elementor", "SEO"],
     type: "freelance",
-    featured: true,
+    featured: false,
     liveUrl: "https://focoemnoticias.online/",
   },
   {

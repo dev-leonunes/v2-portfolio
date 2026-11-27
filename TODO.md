@@ -1,5 +1,11 @@
 Lista de tarefas / Proximas implementações
 
+Prioridade máxima
+
+[] Investigar e corrigir cortes e áreas vazias durante o carregamento e a rolagem no mobile. O problema persiste após a remoção do vídeo da seção Sobre; reproduzir em dispositivos reais, identificar a causa e validar a correção. Diagnóstico e testes: `docs/investigacao-renderizacao-mobile.md`.
+
+---
+
 [x] Criar efeitos de movimento no site;
 [x] Criar logo e mudar icone do site;
 [x] colocar animação em "outros projetos" por linha e não na seção inteira;
