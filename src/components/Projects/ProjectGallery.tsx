@@ -50,6 +50,10 @@ export const ProjectGallery = ({
 }: ProjectGalleryProps) => {
   const [imageError, setImageError] = useState(false);
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
+  const previousImageRef = useRef<HTMLButtonElement>(null);
+  const nextImageRef = useRef<HTMLButtonElement>(null);
+  const previousProjectRef = useRef<HTMLButtonElement>(null);
+  const nextProjectRef = useRef<HTMLButtonElement>(null);
 
   const activeProject = state ? projects[state.projectIndex] : undefined;
   const activeImages = activeProject?.images ?? [];
@@ -88,6 +92,18 @@ export const ProjectGallery = ({
       return;
     }
 
+    if (
+      nextImageIndex === activeImages.length - 1 &&
+      document.activeElement === nextImageRef.current
+    ) {
+      requestAnimationFrame(() => previousImageRef.current?.focus());
+    } else if (
+      nextImageIndex === 0 &&
+      document.activeElement === previousImageRef.current
+    ) {
+      requestAnimationFrame(() => nextImageRef.current?.focus());
+    }
+
     onStateChange({
       projectIndex: state.projectIndex,
       imageIndex: nextImageIndex,
@@ -101,6 +117,18 @@ export const ProjectGallery = ({
       nextProjectIndex === state.projectIndex
     ) {
       return;
+    }
+
+    if (
+      nextProjectIndex === projects.length - 1 &&
+      document.activeElement === nextProjectRef.current
+    ) {
+      requestAnimationFrame(() => previousProjectRef.current?.focus());
+    } else if (
+      nextProjectIndex === 0 &&
+      document.activeElement === previousProjectRef.current
+    ) {
+      requestAnimationFrame(() => nextProjectRef.current?.focus());
     }
 
     onStateChange({
@@ -246,6 +274,7 @@ export const ProjectGallery = ({
                 <span className="mr-1 text-sm text-muted-foreground">Imagens</span>
                 <button
                   type="button"
+                  ref={previousImageRef}
                   className={navigationButtonClass}
                   onClick={() => changeImage(state.imageIndex - 1)}
                   disabled={!canGoToPreviousImage}
@@ -255,6 +284,7 @@ export const ProjectGallery = ({
                 </button>
                 <button
                   type="button"
+                  ref={nextImageRef}
                   className={navigationButtonClass}
                   onClick={() => changeImage(state.imageIndex + 1)}
                   disabled={!canGoToNextImage}
@@ -270,6 +300,7 @@ export const ProjectGallery = ({
                 <span className="mr-1 text-sm text-muted-foreground">Projetos</span>
                 <button
                   type="button"
+                  ref={previousProjectRef}
                   className={navigationButtonClass}
                   onClick={() => changeProject(state.projectIndex - 1)}
                   disabled={!canGoToPreviousProject}
@@ -279,6 +310,7 @@ export const ProjectGallery = ({
                 </button>
                 <button
                   type="button"
+                  ref={nextProjectRef}
                   className={navigationButtonClass}
                   onClick={() => changeProject(state.projectIndex + 1)}
                   disabled={!canGoToNextProject}
